@@ -1,0 +1,716 @@
+<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HEADER FIJO
+════════════════════════════════════════════════════════════ -->
+<header class="site-header" role="banner">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="Techne Construcciones — inicio">
+      <span class="logo-mark">T</span>
+      <span class="logo-text">Techne <strong>Construcciones</strong></span>
+    </a>
+    <nav class="header-nav" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#faq">FAQ</a>
+      <a [href]="waUrl" target="_blank" rel="noopener" class="btn btn-primary btn-sm" aria-label="Contactar por WhatsApp" (click)="onWhatsappClick('header')">
+        WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       1. HERO
+  ════════════════════════════════════════════════════════════ -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-shape hero-shape--1"></div>
+      <div class="hero-shape hero-shape--2"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+    </div>
+
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Madrid Norte · Reformas</div>
+
+        <h1 id="hero-heading" class="hero-h1">
+          Reformas de baño en Madrid&nbsp;Norte
+          <span class="hero-h1-accent">llave en mano</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Inicio inmediato según agenda · Presupuesto en 24h tras visita · Factura + Seguro RC · 1 obra a la vez
+        </p>
+
+        <!-- Badges -->
+        <ul class="badge-list" aria-label="Nuestras garantías" role="list">
+          <li class="badge"><span class="badge-icon" aria-hidden="true">🧾</span> Factura + RC</li>
+          <li class="badge"><span class="badge-icon" aria-hidden="true">⚡</span> Presupuesto 24h</li>
+          <li class="badge"><span class="badge-icon" aria-hidden="true">📅</span> Inicio inmediato</li>
+          <li class="badge"><span class="badge-icon" aria-hidden="true">✨</span> Remates finos</li>
+        </ul>
+
+        <!-- CTAs -->
+        <div class="hero-ctas" role="group" aria-label="Acciones principales">
+          <a [href]="waUrl"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn btn-primary btn-lg"
+             (click)="onWhatsappClick('hero')"
+             aria-label="Contactar por WhatsApp con fotos">
+            <span aria-hidden="true">💬</span> WhatsApp con fotos
+          </a>
+          <button type="button"
+                  class="btn btn-secondary btn-lg"
+                  (click)="scrollToContacto()"
+                  aria-label="Ir al formulario para reservar una visita de 15 minutos">
+            <span aria-hidden="true">📋</span> Reservar visita 15 min
+          </button>
+        </div>
+
+        <!-- Microcopy -->
+        <p class="hero-microcopy">
+          <span aria-hidden="true">📸</span>
+          Envíanos <strong>3–6 fotos</strong> + ubicación + si es bañera→ducha y te damos un rango hoy.
+        </p>
+      </div>
+
+      <!-- Hero visual -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-card">
+          <div class="hc-line hc-line--title"></div>
+          <div class="hc-line hc-line--sub"></div>
+          <div class="hc-grid">
+            <div class="hc-tile"></div>
+            <div class="hc-tile"></div>
+            <div class="hc-tile hc-tile--accent"></div>
+            <div class="hc-tile"></div>
+            <div class="hc-tile hc-tile--accent"></div>
+            <div class="hc-tile"></div>
+          </div>
+          <div class="hc-badge-row">
+            <span class="hc-badge">✓ Factura</span>
+            <span class="hc-badge">✓ RC</span>
+            <span class="hc-badge">✓ 24h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       2. SERVICIOS
+  ════════════════════════════════════════════════════════════ -->
+  <section id="servicios" class="section section--light" aria-labelledby="servicios-heading">
+    <div class="container">
+      <header class="section-header">
+        <h2 id="servicios-heading" class="section-title">Nuestros servicios</h2>
+        <p class="section-subtitle">Especialistas en baños en Madrid Norte</p>
+      </header>
+
+      <div class="cards-grid" role="list">
+
+        <!-- Card 1 -->
+        <article class="service-card service-card--featured" role="listitem">
+          <div class="service-card__badge">Más solicitado</div>
+          <div class="service-card__icon" aria-hidden="true">🚿</div>
+          <h3 class="service-card__title">
+            Cambio de bañera por&nbsp;ducha
+            <span class="price-range">3–5k €<sup>*</sup></span>
+          </h3>
+          <ul class="service-card__list" aria-label="Incluye">
+            <li>Retirada de bañera y gestión de escombro</li>
+            <li>Fontanería básica (reconexión ducha)</li>
+            <li>Impermeabilización zona ducha</li>
+            <li>Alicatado zona ducha</li>
+            <li>Plato de ducha + válvula</li>
+            <li>Sellados finales y limpieza de obra</li>
+          </ul>
+          <p class="service-card__note">
+            <sup>*</sup>Rango orientativo según medidas y materiales.
+          </p>
+          <a [href]="waUrl" target="_blank" rel="noopener" class="btn btn-primary" aria-label="Pedir presupuesto de cambio de bañera por ducha" (click)="onWhatsappClick('servicio-banera-ducha')">
+            Pedir presupuesto
+          </a>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="service-card" role="listitem">
+          <div class="service-card__icon" aria-hidden="true">🛁</div>
+          <h3 class="service-card__title">Baño completo <span class="tag-llave">llave en mano</span></h3>
+          <ul class="service-card__list" aria-label="Incluye">
+            <li>Demolición total controlada</li>
+            <li>Fontanería y electricidad básica</li>
+            <li>Solado y alicatado completo</li>
+            <li>Impermeabilización total</li>
+            <li>Remates y acabados finos</li>
+            <li>Coordinación de oficios</li>
+          </ul>
+          <a [href]="waUrl" target="_blank" rel="noopener" class="btn btn-outline" aria-label="Consultar presupuesto de baño completo" (click)="onWhatsappClick('servicio-bano-completo')">
+            Consultar
+          </a>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="service-card" role="listitem">
+          <div class="service-card__icon" aria-hidden="true">🔨</div>
+          <h3 class="service-card__title">Alicatados · Pladur · Pequeños trabajos</h3>
+          <ul class="service-card__list" aria-label="Incluye">
+            <li>Tabiques y techos de pladur</li>
+            <li>Alicatados y solados parciales</li>
+            <li>Reparación menor y remates</li>
+            <li>Adaptaciones y arreglos puntuales</li>
+          </ul>
+          <a [href]="waUrl" target="_blank" rel="noopener" class="btn btn-outline" aria-label="Consultar trabajos menores" (click)="onWhatsappClick('servicio-trabajos-menores')">
+            Consultar
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       3. CÓMO TRABAJAMOS
+  ════════════════════════════════════════════════════════════ -->
+  <section id="proceso" class="section section--dark" aria-labelledby="proceso-heading">
+    <div class="container">
+      <header class="section-header section-header--light">
+        <h2 id="proceso-heading" class="section-title">Cómo trabajamos</h2>
+        <p class="section-subtitle">Un proceso claro, sin sorpresas</p>
+      </header>
+
+      <ol class="timeline" aria-label="Pasos del proceso">
+        <li class="timeline-step">
+          <div class="timeline-step__number" aria-hidden="true">01</div>
+          <div class="timeline-step__content">
+            <h3 class="timeline-step__title">
+              <span class="step-icon" aria-hidden="true">📱</span>Fotos por WhatsApp
+            </h3>
+            <p class="timeline-step__desc">
+              Mándanos 3–6 fotos del baño + tu ubicación + si quieres cambiar bañera por ducha.
+              Te damos un rango orientativo el mismo día.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline-step">
+          <div class="timeline-step__number" aria-hidden="true">02</div>
+          <div class="timeline-step__content">
+            <h3 class="timeline-step__title">
+              <span class="step-icon" aria-hidden="true">🏠</span>Visita 15–20 min
+            </h3>
+            <p class="timeline-step__desc">
+              Venimos a tu casa en el horario que te venga bien.
+              Sin compromiso, sin coste.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline-step">
+          <div class="timeline-step__number" aria-hidden="true">03</div>
+          <div class="timeline-step__content">
+            <h3 class="timeline-step__title">
+              <span class="step-icon" aria-hidden="true">📄</span>Presupuesto en 24h
+            </h3>
+            <p class="timeline-step__desc">
+              Presupuesto detallado en menos de 24 horas tras la visita.
+              Precio cerrado, sin letra pequeña.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline-step">
+          <div class="timeline-step__number" aria-hidden="true">04</div>
+          <div class="timeline-step__content">
+            <h3 class="timeline-step__title">
+              <span class="step-icon" aria-hidden="true">🔧</span>Plan por días + ejecución
+            </h3>
+            <p class="timeline-step__desc">
+              Recibes un plan diario de obra. Ejecutamos en 5–7 días según alcance.
+              Protegemos tu vivienda y dejamos todo limpio.
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <aside class="proceso-aviso" role="note" aria-label="Nota sobre imprevistos">
+        <span class="proceso-aviso__icon" aria-hidden="true">ℹ️</span>
+        <p>
+          Cualquier imprevisto se documenta con foto y se aprueba antes de ejecutarse.
+          Tu presupuesto inicial es tu referencia.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       4. ZONA DE SERVICIO
+  ════════════════════════════════════════════════════════════ -->
+  <section id="zonas" class="section section--light" aria-labelledby="zonas-heading">
+    <div class="container">
+      <header class="section-header">
+        <h2 id="zonas-heading" class="section-title">Zona de servicio</h2>
+        <p class="section-subtitle">Área de servicio (sin dirección visible)</p>
+      </header>
+
+      <ul class="zona-chips" aria-label="Zonas de servicio" role="list">
+        <li *ngFor="let zona of zonas" class="zona-chip" role="listitem">
+          <span class="zona-chip__dot" aria-hidden="true">●</span>
+          {{ zona }}
+        </li>
+      </ul>
+
+      <p class="zona-nota">
+        ¿No ves tu barrio? Consúltanos, podemos estar disponibles en zonas cercanas.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       5. POR QUÉ TECHNE
+  ════════════════════════════════════════════════════════════ -->
+  <section id="por-que" class="section section--accent" aria-labelledby="porque-heading">
+    <div class="container">
+      <header class="section-header section-header--light">
+        <h2 id="porque-heading" class="section-title">Por qué Techne Construcciones</h2>
+        <p class="section-subtitle">Compromisos que cumplimos en cada obra</p>
+      </header>
+
+      <ul class="reasons-grid" role="list" aria-label="Razones para elegirnos">
+        <li class="reason-item" role="listitem">
+          <span class="reason-icon" aria-hidden="true">🧾</span>
+          <div>
+            <strong>Factura + Seguro RC</strong>
+            <p>Trabajamos con total transparencia fiscal y responsabilidad civil contratada.</p>
+          </div>
+        </li>
+        <li class="reason-item" role="listitem">
+          <span class="reason-icon" aria-hidden="true">🛡️</span>
+          <div>
+            <strong>Protección y limpieza</strong>
+            <p>Cubrimos muebles, protegemos suelos y dejamos tu casa impecable al terminar.</p>
+          </div>
+        </li>
+        <li class="reason-item" role="listitem">
+          <span class="reason-icon" aria-hidden="true">🎯</span>
+          <div>
+            <strong>1 obra a la vez</strong>
+            <p>No dividimos la atención entre proyectos. Tu reforma es nuestra única prioridad.</p>
+          </div>
+        </li>
+        <li class="reason-item" role="listitem">
+          <span class="reason-icon" aria-hidden="true">📅</span>
+          <div>
+            <strong>Planificación por días</strong>
+            <p>Recibes un plan diario antes de empezar. Sabes en todo momento qué pasa y cuándo.</p>
+          </div>
+        </li>
+        <li class="reason-item" role="listitem">
+          <span class="reason-icon" aria-hidden="true">✨</span>
+          <div>
+            <strong>Acabados finos</strong>
+            <p>Experiencia en trabajos de precisión —SATE, terrazas, revestimientos— que exigen detalle y rigor de ejecución.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       6. FAQ
+  ════════════════════════════════════════════════════════════ -->
+  <section id="faq" class="section section--light" aria-labelledby="faq-heading">
+    <div class="container container--narrow">
+      <header class="section-header">
+        <h2 id="faq-heading" class="section-title">Preguntas frecuentes</h2>
+      </header>
+
+      <dl class="faq-list" aria-label="Preguntas frecuentes">
+        <div *ngFor="let faq of faqs; let i = index" class="faq-item"
+             [class.faq-item--open]="faqAbierta === i">
+          <dt>
+            <button type="button"
+                    class="faq-question"
+                    [id]="'faq-btn-' + i"
+                    [attr.aria-expanded]="faqAbierta === i"
+                    [attr.aria-controls]="'faq-answer-' + i"
+                    (click)="toggleFaq(i)">
+              <span>{{ faq.pregunta }}</span>
+              <span class="faq-icon" aria-hidden="true">{{ faqAbierta === i ? '−' : '+' }}</span>
+            </button>
+          </dt>
+          <dd [id]="'faq-answer-' + i"
+              [attr.aria-labelledby]="'faq-btn-' + i"
+              class="faq-answer"
+              role="region"
+              [class.faq-answer--visible]="faqAbierta === i">
+            <p>{{ faq.respuesta }}</p>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       7. CONTACTO + FORMULARIO
+  ════════════════════════════════════════════════════════════ -->
+  <section id="contacto" class="section section--dark" aria-labelledby="contacto-heading">
+    <div class="container">
+      <header class="section-header section-header--light">
+        <h2 id="contacto-heading" class="section-title">Cuéntanos tu reforma</h2>
+        <p class="section-subtitle">
+          Si adjuntas fotos, te damos un rango el mismo día.
+        </p>
+      </header>
+
+      <div class="contacto-layout">
+
+        <!-- Columna izquierda: datos de contacto -->
+        <aside class="contacto-info" aria-label="Información de contacto">
+          <h3 class="contacto-info__title">Hablemos directamente</h3>
+
+          <ul class="contacto-list" role="list">
+            <li>
+              <a [href]="waUrl"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="contacto-link contacto-link--wa"
+                 (click)="onWhatsappClick('bloque-contacto')"
+                 aria-label="Abrir conversación de WhatsApp">
+                <span class="contacto-link__icon" aria-hidden="true">💬</span>
+                <span>
+                  <strong>WhatsApp</strong><br>
+                  <span class="contacto-link__sub">Respuesta rápida con fotos</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a [href]="phoneHref"
+                 class="contacto-link"
+                 (click)="onPhoneClick()"
+                 aria-label="Llamar por teléfono">
+                <span class="contacto-link__icon" aria-hidden="true">📞</span>
+                <span>
+                  <strong>{{ phone }}</strong><br>
+                  <span class="contacto-link__sub">L–V 8:30–19:00 · S 9:00–14:00</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a [href]="'mailto:' + email"
+                 class="contacto-link"
+                 (click)="onEmailClick()"
+                 aria-label="Enviar un correo electrónico">
+                <span class="contacto-link__icon" aria-hidden="true">✉️</span>
+                <span>
+                  <strong>{{ email }}</strong><br>
+                  <span class="contacto-link__sub">Respondemos en 24h laborables</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="contacto-tip">
+            <p>
+              <strong>Tip rápido:</strong> Envíanos por WhatsApp 3–6 fotos del baño,
+              tu barrio y si quieres cambiar la bañera por ducha.
+              Te damos un rango orientativo hoy mismo.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Columna derecha: formulario -->
+        <div class="contacto-form-wrapper">
+
+          <!-- Estado: enviado con éxito -->
+          <ng-container *ngIf="enviado">
+          <div class="form-success" role="alert" aria-live="polite">
+            <span class="form-success__icon" aria-hidden="true">✅</span>
+            <h3>¡Mensaje enviado!</h3>
+            <p>Nos pondremos en contacto contigo en menos de 24 horas laborables.</p>
+          </div>
+</ng-container>
+          <!-- Formulario -->
+          <ng-container *ngIf="!enviado">
+          <form [formGroup]="form"
+                (ngSubmit)="onSubmit()"
+                class="contact-form"
+                novalidate
+                aria-label="Formulario de contacto">
+
+            <!-- Nombre -->
+            <div class="form-field">
+              <label for="nombre" class="form-label">
+                Nombre <span class="form-required" aria-label="campo obligatorio">*</span>
+              </label>
+              <input id="nombre"
+                     type="text"
+                     formControlName="nombre"
+                     class="form-input"
+                     [class.form-input--error]="f['nombre'].invalid && f['nombre'].touched"
+                     autocomplete="given-name"
+                     aria-describedby="nombre-error"
+                     placeholder="Tu nombre">
+              <ng-container *ngIf="f['nombre'].invalid && f['nombre'].touched">
+              <span id="nombre-error"
+                    class="form-error"
+                    role="alert">
+                El nombre es obligatorio (mínimo 2 caracteres).
+              </span>
+</ng-container>
+            </div>
+
+            <!-- Teléfono -->
+            <div class="form-field">
+              <label for="telefono" class="form-label">
+                Teléfono <span class="form-required" aria-label="campo obligatorio">*</span>
+              </label>
+              <input id="telefono"
+                     type="tel"
+                     formControlName="telefono"
+                     class="form-input"
+                     [class.form-input--error]="f['telefono'].invalid && f['telefono'].touched"
+                     inputmode="numeric"
+                     pattern="[0-9\\s-]{9,11}"
+                     autocomplete="tel"
+                     aria-describedby="telefono-error"
+                     placeholder="6XX XXX XXX">
+              <ng-container *ngIf="f['telefono'].invalid && f['telefono'].touched">
+              <span id="telefono-error"
+                    class="form-error"
+                    role="alert">
+                Introduce un teléfono móvil español válido (9 dígitos, empieza por 6, 7, 8 o 9).
+              </span>
+</ng-container>
+            </div>
+
+            <!-- Email -->
+            <div class="form-field">
+              <label for="email" class="form-label">
+                Email <span class="form-required" aria-label="campo obligatorio">*</span>
+              </label>
+              <input id="email"
+                     type="email"
+                     formControlName="email"
+                     class="form-input"
+                     [class.form-input--error]="f['email'].invalid && f['email'].touched"
+                     autocomplete="email"
+                     aria-describedby="email-error"
+                     placeholder="tu@email.com">
+              <ng-container *ngIf="f['email'].invalid && f['email'].touched">
+              <span id="email-error"
+                    class="form-error"
+                    role="alert">
+                Introduce un email válido.
+              </span>
+</ng-container>
+            </div>
+
+            <!-- Tipo de trabajo -->
+            <div class="form-field">
+              <label for="tipoTrabajo" class="form-label">
+                Tipo de trabajo <span class="form-required" aria-label="campo obligatorio">*</span>
+              </label>
+              <select id="tipoTrabajo"
+                      formControlName="tipoTrabajo"
+                      class="form-input form-select"
+                      [class.form-input--error]="f['tipoTrabajo'].invalid && f['tipoTrabajo'].touched"
+                      aria-describedby="tipoTrabajo-error">
+                <option value="" disabled>Selecciona un tipo</option>
+                <option value="banera-ducha">Cambio bañera por ducha</option>
+                <option value="bano-completo">Baño completo (llave en mano)</option>
+                <option value="alicatado">Alicatado / solado parcial</option>
+                <option value="pladur">Pladur (tabiques / techos)</option>
+                <option value="reparacion">Reparación / remates</option>
+                <option value="otro">Otro (describe en el mensaje)</option>
+              </select>
+              <ng-container *ngIf="f['tipoTrabajo'].invalid && f['tipoTrabajo'].touched">
+              <span id="tipoTrabajo-error"
+                    class="form-error"
+                    role="alert">
+                Selecciona el tipo de trabajo.
+              </span>
+</ng-container>
+            </div>
+
+            <!-- Ubicación -->
+            <div class="form-field">
+              <label for="ubicacion" class="form-label">
+                Barrio / Municipio <span class="form-required" aria-label="campo obligatorio">*</span>
+              </label>
+              <input id="ubicacion"
+                     type="text"
+                     formControlName="ubicacion"
+                     class="form-input"
+                     [class.form-input--error]="f['ubicacion'].invalid && f['ubicacion'].touched"
+                     aria-describedby="ubicacion-error"
+                     placeholder="Ej: Las Tablas, Sanchinarro…">
+              <ng-container *ngIf="f['ubicacion'].invalid && f['ubicacion'].touched">
+              <span id="ubicacion-error"
+                    class="form-error"
+                    role="alert">
+                La ubicación es obligatoria.
+              </span>
+</ng-container>
+            </div>
+
+            <!-- Fecha objetivo -->
+            <div class="form-field">
+              <label for="fechaObjetivo" class="form-label">
+                Fecha objetivo <span class="form-optional">(opcional)</span>
+              </label>
+              <input id="fechaObjetivo"
+                     type="date"
+                     formControlName="fechaObjetivo"
+                     class="form-input">
+            </div>
+
+            <!-- Mensaje -->
+            <div class="form-field form-field--full">
+              <label for="mensaje" class="form-label">
+                Mensaje <span class="form-optional">(opcional)</span>
+              </label>
+              <textarea id="mensaje"
+                        formControlName="mensaje"
+                        class="form-input form-textarea"
+                        rows="4"
+                        [class.form-input--error]="f['mensaje'].invalid && f['mensaje'].touched"
+                        aria-describedby="mensaje-error"
+                        placeholder="Cuéntanos qué tienes en mente: medidas aproximadas, estado actual, materiales que te gustan…"></textarea>
+              <ng-container *ngIf="f['mensaje'].invalid && f['mensaje'].touched">
+              <span id="mensaje-error"
+                    class="form-error"
+                    role="alert">
+                El mensaje no puede superar los 1000 caracteres.
+              </span>
+</ng-container>
+            </div>
+
+            <!-- Adjuntos (fotos) -->
+            <div class="form-field form-field--full">
+              <label for="adjuntos" class="form-label">
+                Fotos del baño <span class="form-optional">(opcional, recomendado)</span>
+              </label>
+              <input id="adjuntos"
+                     type="file"
+                     multiple
+                     accept="image/*,.pdf"
+                     class="form-input form-file"
+                     (change)="onAdjuntosChange($event)"
+                     aria-describedby="adjuntos-hint">
+              <span id="adjuntos-hint" class="form-hint">
+                Puedes adjuntar varias fotos. Formatos: JPG, PNG, HEIC, PDF. Máx. recomendado 10 MB.
+              </span>
+              <ng-container *ngIf="adjuntosError">
+              <span class="form-error" role="alert">
+                {{ adjuntosError }}
+              </span>
+</ng-container>
+              <ng-container *ngIf="adjuntos.length > 0">
+              <div class="adjuntos-preview" aria-live="polite">
+                <span>{{ adjuntos.length }} archivo(s) seleccionado(s):</span>
+                <ul>
+                  <li *ngFor="let f of adjuntos">{{ f.name }}</li>
+                </ul>
+              </div>
+</ng-container>
+            </div>
+
+            <!-- Privacidad -->
+            <div class="form-field form-field--full">
+              <div class="form-check"
+                   [class.form-check--error]="f['privacidad'].invalid && f['privacidad'].touched">
+                <input id="privacidad"
+                       type="checkbox"
+                       formControlName="privacidad"
+                       class="form-checkbox"
+                       aria-describedby="privacidad-error">
+                <label for="privacidad" class="form-check-label">
+                  He leído y acepto la
+                  <a [href]="privacyUrl" target="_blank" rel="noopener">Política de privacidad</a>
+                  <span class="form-required" aria-label="campo obligatorio">*</span>
+                </label>
+              </div>
+              <ng-container *ngIf="f['privacidad'].invalid && f['privacidad'].touched">
+              <span id="privacidad-error"
+                    class="form-error"
+                    role="alert">
+                Debes aceptar la política de privacidad.
+              </span>
+</ng-container>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-field form-field--full form-submit-row">
+              <button type="submit"
+                      class="btn btn-primary btn-lg btn-full"
+                      [disabled]="enviando || !!adjuntosError"
+                      [attr.aria-busy]="enviando">
+                <ng-container *ngIf="!enviando">
+                <span>Enviar solicitud de presupuesto</span>
+</ng-container>
+                <ng-container *ngIf="enviando">
+                <span>Enviando…</span>
+</ng-container>
+              </button>
+              <p class="form-disclaimer">
+                Tus datos se usarán exclusivamente para contactarte sobre tu reforma.
+                Sin spam, sin cesión a terceros.
+              </p>
+            </div>
+
+            <!-- Error de envío -->
+            <ng-container *ngIf="errorEnvio">
+            <div class="form-error-global" role="alert" aria-live="assertive">
+              Ha ocurrido un error al enviar. Por favor, escríbenos directamente por
+              <a [href]="waUrl" target="_blank" rel="noopener" (click)="onWhatsappClick('error-envio')">WhatsApp</a>.
+            </div>
+</ng-container>
+          </form>
+</ng-container>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="footer-name"><strong>Techne Construcciones</strong></p>
+      <p class="footer-area">
+        Reformas de baño en Madrid Norte · Las Tablas · Sanchinarro · Montecarmelo ·
+        Alcobendas · San Sebastián de los Reyes
+      </p>
+    </div>
+
+    <nav class="footer-links" aria-label="Pie de página">
+      <a [href]="privacyUrl">Política de privacidad</a>
+      <a [href]="legalUrl">Aviso legal</a>
+      <a [href]="waUrl" target="_blank" rel="noopener" (click)="onWhatsappClick('footer')">WhatsApp</a>
+    </nav>
+
+    <p class="footer-disclaimer">
+      Los rangos de precio indicados dependen de las medidas del baño,
+      el estado previo de la instalación y la selección de materiales.
+      Contáctanos para un presupuesto personalizado.
+    </p>
+
+    <p class="footer-copy">
+      © {{ currentYear }} Techne Construcciones · Madrid
+    </p>
+  </div>
+</footer>
+
+
+
+
+

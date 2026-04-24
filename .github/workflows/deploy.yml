@@ -1,0 +1,53 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build browser app
+        run: npm run build:browser
+
+      - name: Build server
+        run: npm run build:server
+
+      # Copia los ficheros compilados al servidor vía rsync
+      - name: Deploy files
+        uses: easingthemes/ssh-deploy@v5
+        with:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          REMOTE_HOST: ${{ secrets.SSH_HOST }}
+          REMOTE_USER: ${{ secrets.SSH_USER }}
+          SOURCE: dist/techneconstrucciones/
+          TARGET: ${{ secrets.DEPLOY_PATH }}
+          EXCLUDE: ".env,.env.*"
+          ARGS: "-rlgoDzvc --delete"
+
+      # Reinicia la aplicación con PM2 en el servidor
+      - name: Restart application
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd ${{ secrets.DEPLOY_PATH }}
+            pm2 restart techne-construcciones 2>/dev/null || \
+              pm2 start server/server.js --name techne-construcciones
+            pm2 save
