@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { DOCUMENT, CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { environment } from '../../environments/environment';
+import { environment } from '../environments/environment';
 
 interface Faq {
   pregunta: string;

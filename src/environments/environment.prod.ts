@@ -1,10 +1,10 @@
 export const environment = {
   production: true,
-  phone: '600 123 456',              // ✏️ Actualizar con tu número real
-  email: 'info@techneconstrucciones.com', // ✏️ Actualizar
-  waNumber: '34600123456',           // ✏️ Actualizar (prefijo país + número sin espacios)
-  logoUrl: 'https://techneconstrucciones.com/logo.png', // ✏️ Actualizar
-  privacyUrl: '/privacidad',
-  legalUrl: '/aviso-legal',
-  formEndpoint: '/api/contacto',
+  phone: '624093458',
+  email: 'administracion@techneconstrucciones.com',
+  waNumber: '34624093458',
+  logoUrl: 'https://techneconstrucciones.com/assets/logo.png',
+  privacyUrl: 'https://techneconstrucciones.com/privacidad',
+  legalUrl: 'https://techneconstrucciones.com/aviso-legal',
+  formEndpoint: 'https://techneconstrucciones.com/api/contact'
 };
