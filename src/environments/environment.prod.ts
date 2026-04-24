@@ -6,5 +6,5 @@ export const environment = {
   logoUrl: 'https://techneconstrucciones.com/assets/logo.png',
   privacyUrl: 'https://techneconstrucciones.com/privacidad',
   legalUrl: 'https://techneconstrucciones.com/aviso-legal',
-  formEndpoint: 'https://techneconstrucciones.com/api/contact'
+  formEndpoint: 'https://techneconstrucciones.com/api/contacto'
 };
