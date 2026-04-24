@@ -51,24 +51,19 @@ export class TechneConstruccionesLandingComponent {
 
   faqs: Faq[] = [
     {
-      pregunta: 'Cuanto tardais en reformar un bano?',
+      pregunta: '¿Cuánto tardáis en reformar un baño?',
       respuesta:
-        'Para un bano estandar (aprox. 4m2), tardamos entre 5 y 7 dias laborables. Te entregamos un plan detallado dia a dia antes de empezar.',
+        'Para un baño estándar (aprox. 4 m²), el plazo habitual es de 5 a 7 días laborables. Antes de comenzar se entrega un plan detallado día a día.',
     },
     {
-      pregunta: 'El presupuesto es gratuito?',
+      pregunta: '¿Os encargáis de los escombros?',
       respuesta:
-        'Si, la visita y el presupuesto son totalmente gratuitos y sin compromiso. Te lo enviamos en menos de 24 horas tras la visita.',
+        'Sí, el servicio incluye protección de zonas de paso, demolición, retirada de escombros a punto limpio autorizado y limpieza final.',
     },
     {
-      pregunta: 'Os encargais de los escombros?',
+      pregunta: '¿Dais garantía?',
       respuesta:
-        'Si, nos encargamos de todo: proteccion de zonas de paso, demolicion, retirada de escombros a punto limpio autorizado y limpieza final.',
-    },
-    {
-      pregunta: 'Dais garantia?',
-      respuesta:
-        'Todos nuestros trabajos cuentan con garantia legal y seguro de responsabilidad civil. Emitimos factura oficial.',
+        'Todos los trabajos cuentan con garantía legal y seguro de responsabilidad civil. Se emite factura oficial.',
     },
   ];
 
