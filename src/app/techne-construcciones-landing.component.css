@@ -327,7 +327,7 @@ input, select, textarea { font: inherit; }
 .hero-visual {
   display: flex;
   align-items: stretch;
-  min-height: 340px;
+  min-height: 480px;
   border-radius: var(--radius-lg);
   overflow: hidden;
 }
@@ -335,7 +335,9 @@ input, select, textarea { font: inherit; }
 .hero-visual__img {
   width: 100%;
   height: 100%;
+  min-height: 480px;
   object-fit: cover;
+  object-position: right center;
   border-radius: var(--radius-lg);
   display: block;
 }
@@ -550,6 +552,157 @@ input, select, textarea { font: inherit; }
   font-size: 0.9rem;
   color: rgba(255,255,255,0.75);
   line-height: 1.6;
+}
+
+/* ── COMUNIDADES — DIAGNÓSTICO ENERGÉTICO ───────────────────── */
+.section--dark-alt {
+  background: var(--c-dark-soft);
+  color: #fff;
+}
+
+.comunidades-badge-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.badge-nuevo-servicio {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 100px;
+  padding: 5px 18px;
+}
+
+.comunidades-intro {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+
+.comunidades-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+  .comunidades-body {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 40px;
+  }
+}
+
+.comunidades-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comunidades-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.55;
+}
+
+.comunidades-checklist li::before {
+  content: "✓";
+  color: #4ade80;
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.comunidades-precio-box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  text-align: center;
+  min-width: 220px;
+}
+
+.comunidades-precio {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 4px;
+}
+
+.comunidades-precio strong {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.comunidades-precio-nota {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.5;
+  max-width: 210px;
+  margin-inline: auto;
+}
+
+.comunidades-cta {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.comunidades-cta__text {
+  max-width: 620px;
+  margin-inline: auto;
+  margin-bottom: 24px;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.65;
+}
+
+.comunidades-cta__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn-wa {
+  background: #25d366;
+  color: #fff;
+  border-color: #25d366;
+}
+
+.btn-wa:hover, .btn-wa:focus-visible {
+  background: #1da851;
+  border-color: #1da851;
+  box-shadow: 0 4px 14px rgba(37,211,102,0.35);
+}
+
+.comunidades-firma {
+  text-align: center;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.55;
+}
+
+.option-nuevo {
+  color: var(--c-success);
+  font-weight: 600;
 }
 
 /* ── ZONAS ──────────────────────────────────────────────────── */

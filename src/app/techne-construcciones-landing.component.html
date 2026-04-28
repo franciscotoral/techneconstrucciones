@@ -234,6 +234,77 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════
+       3.5. COMUNIDADES — DIAGNÓSTICO ENERGÉTICO (NUEVO SERVICIO)
+  ════════════════════════════════════════════════════════════ -->
+  <section id="comunidades" class="section section--dark-alt" aria-labelledby="comunidades-heading">
+    <div class="container">
+
+      <div class="comunidades-badge-wrap">
+        <span class="badge-nuevo-servicio">NUEVO SERVICIO · COMUNIDADES</span>
+      </div>
+
+      <header class="section-header section-header--light">
+        <h2 id="comunidades-heading" class="section-title">Diagnóstico energético y gestión de subvenciones</h2>
+        <p class="section-subtitle">Para comunidades de vecinos en Madrid</p>
+      </header>
+
+      <p class="comunidades-intro">
+        Las subvenciones del Plan Rehabilita Madrid 2026 cubren entre el 40% y el 90% del coste de la obra.
+        La deducción estatal del IRPF llega hasta el 60%. Pero acceder a estas ayudas requiere un diagnóstico técnico,
+        un Informe de Evaluación del Edificio y una gestión documental precisa. Nos ocupamos de todo.
+      </p>
+
+      <div class="comunidades-body">
+        <ul class="comunidades-checklist" aria-label="Servicios incluidos en el diagnóstico">
+          <li>Inspección técnica del edificio e informe IEE</li>
+          <li>Certificado energético inicial y propuesta de mejoras</li>
+          <li>Estudio de elegibilidad para subvenciones (Plan Rehabilita, Next Generation, IRPF)</li>
+          <li>Estimación de coste de obra y porcentaje subvencionable</li>
+          <li>Informe para junta de propietarios con cifras claras</li>
+          <li>Tramitación completa de la subvención si se aprueba la obra</li>
+        </ul>
+
+        <div class="comunidades-precio-box" role="note">
+          <p class="comunidades-precio">Desde <strong>800€</strong></p>
+          <p class="comunidades-precio-nota">Deducible del coste si contratas la obra posteriormente</p>
+        </div>
+      </div>
+
+      <div class="comunidades-cta">
+        <p class="comunidades-cta__text">
+          Si eres presidente o administrador de una comunidad en Madrid, te hacemos el diagnóstico
+          y te decimos en 10 días qué ayudas puedes obtener y cuánto costaría la obra real.
+        </p>
+        <div class="comunidades-cta__btns">
+          <button type="button"
+                  class="btn btn-primary btn-lg"
+                  (click)="scrollToContactoConTipo('diagnostico-comunidad')"
+                  aria-label="Solicitar diagnóstico energético para comunidad de vecinos">
+            Solicitar diagnóstico
+          </button>
+          <a [href]="waComunidadUrl"
+             class="btn btn-wa btn-lg"
+             target="_blank"
+             rel="noopener noreferrer"
+             (click)="onWhatsappClick('comunidades')"
+             aria-label="Hablar por WhatsApp sobre el diagnóstico energético para comunidades">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.124 1.535 5.854L.057 23.215a.75.75 0 0 0 .916.917l5.424-1.47A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.898 0-3.671-.52-5.188-1.425l-.37-.22-3.84 1.043 1.05-3.74-.242-.384A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+            </svg>
+            Hablar por WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <p class="comunidades-firma">
+        Realizado por ingenieros de Techne Soluciones S.L. — especialistas en ISO 9001, marcado CE y normativa técnica de construcción.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
        4. ZONA DE SERVICIO
   ════════════════════════════════════════════════════════════ -->
   <section id="zonas" class="section section--light" aria-labelledby="zonas-heading">
@@ -507,6 +578,7 @@
                       [class.form-input--error]="f['tipoTrabajo'].invalid && f['tipoTrabajo'].touched"
                       aria-describedby="tipoTrabajo-error">
                 <option value="" disabled>Selecciona un tipo</option>
+                <option value="diagnostico-comunidad" class="option-nuevo">★ Diagnóstico energético comunidad (NUEVO)</option>
                 <option value="banera-ducha">Cambio bañera por ducha</option>
                 <option value="bano-completo">Baño completo (llave en mano)</option>
                 <option value="alicatado">Alicatado / solado parcial</option>

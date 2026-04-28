@@ -73,6 +73,11 @@ export class TechneConstruccionesLandingComponent {
     return `https://wa.me/${this.waNumber}`;
   }
 
+  get waComunidadUrl(): string {
+    const msg = encodeURIComponent('Hola, soy presidente/administrador de una comunidad en Madrid y me interesa el diagnóstico energético');
+    return `https://wa.me/${this.waNumber}?text=${msg}`;
+  }
+
   get phoneHref(): string {
     return `tel:${this.phone.replace(/\s/g, '')}`;
   }
@@ -122,6 +127,11 @@ export class TechneConstruccionesLandingComponent {
   }
 
   scrollToContacto(): void {
+    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  scrollToContactoConTipo(tipo: string): void {
+    this.form.patchValue({ tipoTrabajo: tipo });
     document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
   }
 
