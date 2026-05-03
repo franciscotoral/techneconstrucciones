@@ -6,8 +6,7 @@
 <header class="site-header" role="banner">
   <div class="container header-inner">
     <a href="/" class="logo" aria-label="Techne Construcciones — inicio">
-      <span class="logo-mark">T</span>
-      <span class="logo-text">Techne <strong>Construcciones</strong></span>
+      <img src="images/logo.png" alt="Techne Construcciones" class="logo-img">
     </a>
     <nav class="header-nav" aria-label="Navegación principal">
       <a href="#servicios">Servicios</a>
@@ -34,15 +33,15 @@
 
     <div class="container hero-inner">
       <div class="hero-content">
-        <div class="hero-eyebrow">Madrid Norte · Reformas</div>
+        <div class="hero-eyebrow">MADRID NORTE · REFORMAS LLAVE EN MANO</div>
 
         <h1 id="hero-heading" class="hero-h1">
-          Reformas de baño en Madrid&nbsp;Norte
+          Reformas integrales en Madrid&nbsp;Norte
           <span class="hero-h1-accent">llave en mano</span>
         </h1>
 
         <p class="hero-subtitle">
-          Inicio inmediato según agenda · Presupuesto en 24h tras visita · Factura + Seguro RC · 1 obra a la vez
+          Pisos, locales y comunidades · Inicio inmediato · Presupuesto en 24h tras visita · Factura + Seguro RC
         </p>
 
         <!-- Badges -->
@@ -51,6 +50,7 @@
           <li class="badge"><span class="badge-icon" aria-hidden="true">⚡</span> Presupuesto 24h</li>
           <li class="badge"><span class="badge-icon" aria-hidden="true">📅</span> Inicio inmediato</li>
           <li class="badge"><span class="badge-icon" aria-hidden="true">✨</span> Remates finos</li>
+          <li class="badge"><span class="badge-icon" aria-hidden="true">🌿</span> Eficiencia energética</li>
         </ul>
 
         <!-- CTAs -->
@@ -80,8 +80,8 @@
 
       <!-- Hero visual -->
       <div class="hero-visual">
-        <img src="images/reforma-bano.jpg"
-             alt="Reforma de baño terminada en Madrid Norte"
+        <img src="images/reforma.jpeg"
+             alt="Reforma integral terminada en Madrid Norte"
              class="hero-visual__img">
       </div>
     </div>
@@ -94,10 +94,31 @@
     <div class="container">
       <header class="section-header">
         <h2 id="servicios-heading" class="section-title">Nuestros servicios</h2>
-        <p class="section-subtitle">Especialistas en baños en Madrid Norte</p>
+        <p class="section-subtitle">Servicios de reforma para vivienda, locales y comunidades</p>
       </header>
 
       <div class="cards-grid" role="list">
+
+        <!-- Card 0: Reforma integral -->
+        <article class="service-card" role="listitem">
+          <div class="service-card__icon" aria-hidden="true">🏠</div>
+          <h3 class="service-card__title">
+            Reforma integral de vivienda
+            <span class="price-range">Desde 12.000€<sup>*</sup></span>
+          </h3>
+          <ul class="service-card__list" aria-label="Incluye">
+            <li>Diseño previo y plan diario de obra</li>
+            <li>Coordinación de oficios y materiales</li>
+            <li>Cocina, baños, suelos, electricidad y fontanería</li>
+            <li>Entrega llave en mano sin sorpresas</li>
+          </ul>
+          <p class="service-card__note">
+            <sup>*</sup>Precio orientativo según superficie y alcance.
+          </p>
+          <a [href]="waUrl" target="_blank" rel="noopener" class="btn btn-outline" aria-label="Pedir presupuesto de reforma integral de vivienda" (click)="onWhatsappClick('servicio-reforma-integral')">
+            Pedir presupuesto
+          </a>
+        </article>
 
         <!-- Card 1 -->
         <article class="service-card service-card--featured" role="listitem">
@@ -325,6 +346,99 @@
         ¿No ves tu barrio? Consúltanos, podemos estar disponibles en zonas cercanas.
       </p>
     </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       4.5. PROYECTOS — GALERÍA HORIZONTAL
+  ════════════════════════════════════════════════════════════ -->
+  <section id="proyectos" class="section--proyectos" aria-labelledby="proyectos-heading">
+
+    <div class="proyectos-intro">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="proyectos-heading" class="section-title">Proyectos realizados</h2>
+          <p class="section-subtitle">Reformas en Madrid</p>
+        </header>
+      </div>
+    </div>
+
+    <div class="proyectos-stage">
+      <div class="proyectos-track">
+
+        <article class="proyecto-item" role="img" aria-label="Reforma de cocina moderna en Las Tablas">
+          <img src="imagenes/proyectos/proyecto-1.jpeg"
+               alt="Reforma de cocina moderna"
+               loading="lazy" width="340" height="480">
+          <div class="proyecto-overlay" aria-hidden="true">
+            <p class="proyecto-label">Reforma cocina · Las Tablas</p>
+          </div>
+        </article>
+
+        <article class="proyecto-item" role="img" aria-label="Baño minimalista en Sanchinarro">
+          <img src="imagenes/proyectos/proyecto-2.jpeg"
+               alt="Baño minimalista reformado"
+               loading="lazy" width="360" height="560">
+          <div class="proyecto-overlay" aria-hidden="true">
+            <p class="proyecto-label">Baño minimalista · Sanchinarro</p>
+          </div>
+        </article>
+
+        <article class="proyecto-item" role="img" aria-label="Salón reformado en Alcobendas">
+          <img src="imagenes/proyectos/proyecto-3.jpeg"
+               alt="Salón reformado llave en mano"
+               loading="lazy" width="400" height="440">
+          <div class="proyecto-overlay" aria-hidden="true">
+            <p class="proyecto-label">Salón reformado · Alcobendas</p>
+          </div>
+        </article>
+
+        <article class="proyecto-item" role="img" aria-label="Fachada con SATE en Tres Cantos">
+          <img src="imagenes/proyectos/proyecto-4.jpeg"
+               alt="Rehabilitación de fachada con SATE"
+               loading="lazy" width="340" height="580">
+          <div class="proyecto-overlay" aria-hidden="true">
+            <p class="proyecto-label">Fachada SATE · Tres Cantos</p>
+          </div>
+        </article>
+
+        <article class="proyecto-item" role="img" aria-label="Detalle de carpintería en Montecarmelo">
+          <img src="imagenes/proyectos/proyecto-5.jpeg"
+               alt="Detalle de carpintería a medida"
+               loading="lazy" width="360" height="420">
+          <div class="proyecto-overlay" aria-hidden="true">
+            <p class="proyecto-label">Carpintería · Montecarmelo</p>
+          </div>
+        </article>
+
+        <article class="proyecto-item" role="img" aria-label="Local comercial reformado en San Sebastián de los Reyes">
+          <img src="imagenes/proyectos/proyecto-6.jpeg"
+               alt="Reforma de local comercial"
+               loading="lazy" width="380" height="520">
+          <div class="proyecto-overlay" aria-hidden="true">
+            <p class="proyecto-label">Local comercial · San Sebastián</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="proyectos-cta">
+      <a href="#"
+         class="proyectos-cta__link"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Ver más proyectos de reforma en Instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+        Ver más proyectos en Instagram
+      </a>
+    </div>
+
   </section>
 
   <!-- ═══════════════════════════════════════════════════════════
@@ -745,7 +859,7 @@
     <div class="footer-brand">
       <p class="footer-name"><strong>Techne Construcciones</strong></p>
       <p class="footer-area">
-        Reformas de baño en Madrid Norte · Las Tablas · Sanchinarro · Montecarmelo ·
+        Reformas integrales en Madrid Norte · Las Tablas · Sanchinarro · Montecarmelo ·
         Alcobendas · San Sebastián de los Reyes
       </p>
     </div>

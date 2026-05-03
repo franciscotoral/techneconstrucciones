@@ -1,8 +1,10 @@
-import { Component, inject } from '@angular/core';
-import { DOCUMENT, CommonModule } from '@angular/common';
+import { Component, inject, AfterViewInit, OnDestroy, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser, DOCUMENT, CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { environment } from '../environments/environment';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 interface Faq {
   pregunta: string;
@@ -18,10 +20,13 @@ const TIPOS_ARCHIVO_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp', 'imag
   templateUrl: './techne-construcciones-landing.component.html',
   styleUrls: ['./techne-construcciones-landing.component.css'],
 })
-export class TechneConstruccionesLandingComponent {
+export class TechneConstruccionesLandingComponent implements AfterViewInit, OnDestroy {
   private fb = inject(FormBuilder);
   private http = inject(HttpClient);
   private doc = inject(DOCUMENT);
+  private platformId = inject(PLATFORM_ID);
+
+  private gsapCtx: gsap.Context | null = null;
 
   phone = environment.phone;
   email = environment.email;
@@ -120,6 +125,110 @@ export class TechneConstruccionesLandingComponent {
     script.type = 'application/ld+json';
     script.text = JSON.stringify(schema);
     this.doc.head.appendChild(script);
+  }
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    this.gsapCtx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+
+      // ── Animaciones estándar (hero + scroll sections + diagnóstico) ──
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+
+        // 1. Hero (carga de página)
+        gsap.timeline({ defaults: { ease: 'power2.out' } })
+          .from('.hero-eyebrow',      { autoAlpha: 0, y: 20, duration: 0.5 })
+          .from('.hero-h1',           { autoAlpha: 0, y: 30, duration: 0.7 }, 0.1)
+          .from('.hero-subtitle',     { autoAlpha: 0, y: 20, duration: 0.6 }, 0.2)
+          .from('.badge-list .badge', { autoAlpha: 0, y: 15, duration: 0.5, stagger: 0.08 }, 0.3)
+          .from('.hero-ctas',         { autoAlpha: 0, y: 20, duration: 0.5 }, 0.5)
+          .from('.hero-visual',       { autoAlpha: 0, scale: 0.95, duration: 0.8 }, 0.2);
+
+        // 2. Secciones con ScrollTrigger
+        const scrollSections = [
+          { id: '#servicios',   title: '#servicios .section-title',   items: '.service-card',             stagger: 0.1  },
+          { id: '#proceso',     title: '#proceso .section-title',     items: '.timeline-step',            stagger: 0.1  },
+          { id: '#comunidades', title: '#comunidades .section-title', items: '.comunidades-checklist li', stagger: 0.08 },
+          { id: '#zonas',       title: '#zonas .section-title',       items: '.zona-chip',                stagger: 0.06 },
+          { id: '#por-que',     title: '#por-que .section-title',     items: '.reason-item',              stagger: 0.1  },
+          { id: '#faq',         title: '#faq .section-title',         items: '.faq-item',                 stagger: 0.1  },
+        ];
+
+        scrollSections.forEach(({ id, title, items, stagger }) => {
+          gsap.from(title, {
+            autoAlpha: 0, y: 30, duration: 0.6, ease: 'power2.out',
+            scrollTrigger: { trigger: id, start: 'top 80%', toggleActions: 'play none none reverse' },
+          });
+          gsap.from(items, {
+            autoAlpha: 0, y: 25, duration: 0.5, stagger, ease: 'power2.out',
+            scrollTrigger: { trigger: id, start: 'top 80%', toggleActions: 'play none none reverse' },
+          });
+        });
+
+        // Proyectos: fade-up del header de sección (la galería tiene su propia animación)
+        gsap.from('#proyectos .section-title, #proyectos .section-subtitle', {
+          autoAlpha: 0, y: 30, duration: 0.6, ease: 'power2.out', stagger: 0.15,
+          scrollTrigger: { trigger: '#proyectos', start: 'top 80%', toggleActions: 'play none none reverse' },
+        });
+
+        // 3. Diagnóstico Energético — efectos especiales
+        gsap.from('.comunidades-precio-box', {
+          autoAlpha: 0, scale: 0.9, duration: 0.6, ease: 'back.out(1.5)',
+          scrollTrigger: { trigger: '.comunidades-precio-box', start: 'top 80%', toggleActions: 'play none none reverse' },
+        });
+
+        gsap.to('.badge-nuevo-servicio', {
+          scale: 1.03, duration: 1.5, ease: 'sine.inOut', repeat: -1, yoyo: true,
+        });
+      });
+
+      // ── Galería horizontal: solo desktop + motion permitido ──────────
+      mm.add('(prefers-reduced-motion: no-preference) and (min-width: 768px)', () => {
+        const stage = document.querySelector<HTMLElement>('.proyectos-stage');
+        const track = document.querySelector<HTMLElement>('.proyectos-track');
+        if (!stage || !track) return;
+
+        // Distancia de desplazamiento horizontal = ancho del track - ancho del viewport
+        const getScrollDist = () => track.scrollWidth - window.innerWidth;
+
+        // Desplazamiento horizontal principal (sigue el scroll de forma lineal)
+        gsap.to(track, {
+          x: () => -getScrollDist(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: stage,
+            pin: true,
+            scrub: 1,
+            start: 'top top',
+            end: () => `+=${getScrollDist()}`,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+          },
+        });
+
+        // Parallax sutil: cada imagen flota ligeramente en Y a velocidad distinta
+        const yOffsets = [0, 45, -28, 55, -22, 35];
+        document.querySelectorAll<HTMLElement>('.proyecto-item').forEach((item, i) => {
+          gsap.to(item, {
+            y: yOffsets[i],
+            ease: 'none',
+            scrollTrigger: {
+              trigger: stage,
+              start: 'top top',
+              end: () => `+=${getScrollDist()}`,
+              scrub: 2,
+            },
+          });
+        });
+      });
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.gsapCtx?.revert();
   }
 
   toggleFaq(index: number): void {
